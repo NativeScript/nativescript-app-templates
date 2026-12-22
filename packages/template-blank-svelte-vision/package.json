@@ -51,5 +51,9 @@
     "svelte-loader": "^3.2.4",
     "svelte-preprocess": "^6.0.3",
     "typescript": "~6.0.0"
+  },
+  "overrides": {
+    "@nativescript/core": "~9.2.0",
+    "svelte": "~4.2.20"
   }
 }
