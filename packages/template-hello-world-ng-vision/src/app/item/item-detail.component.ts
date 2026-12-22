@@ -5,6 +5,7 @@ import { Item } from './item'
 import { ItemService } from './item.service'
 
 @Component({
+  standalone: false,
   selector: 'ns-details',
   templateUrl: './item-detail.component.html',
 })
