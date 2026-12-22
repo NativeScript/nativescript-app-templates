@@ -47,7 +47,10 @@
     "nativescript-vue": "~2.9.3"
   },
   "devDependencies": {
-    "@nativescript/webpack": "5.0.24",
+    "@nativescript/webpack": "~5.0.31",
     "nativescript-vue-template-compiler": "~2.9.3"
+  },
+  "overrides": {
+    "vue-loader": "15.9.8"
   }
 }
