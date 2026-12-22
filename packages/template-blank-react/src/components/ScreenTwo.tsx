@@ -1,48 +1,38 @@
-import { RouteProp } from '@react-navigation/core';
-import * as React from "react";
-import { StyleSheet } from "react-nativescript";
-import { FrameNavigationProp } from "react-nativescript-navigation";
+import type { NativeScriptStyle } from '@nativescript-community/react';
 
-import { MainStackParamList } from "../NavigationParamList";
+import { useNavigation } from '../navigation';
 
-type ScreenTwoProps = {
-    route: RouteProp<MainStackParamList, "Two">,
-    navigation: FrameNavigationProp<MainStackParamList, "Two">,
-};
+export function ScreenTwo({ message }: { message: string }) {
+  const navigation = useNavigation();
 
-export function ScreenTwo({ navigation, route }: ScreenTwoProps) {
-    return (
-        <flexboxLayout style={styles.container}>
-            <label style={styles.text}>
-                You're viewing screen two!
-            </label>
-            <label style={styles.text}>
-                Message: {route.params.message}
-            </label>
-            <button
-                style={styles.button}
-                onTap={() => navigation.goBack()}
-            >
-                Go back
-            </button>
-        </flexboxLayout>
-    );
+  return (
+    <>
+      <actionbar title="Screen Two" />
+      <flexboxlayout style={styles.container}>
+        <label style={styles.text}>You're viewing screen two!</label>
+        <label style={styles.text}>Message: {message}</label>
+        <button style={styles.button} onTap={() => navigation.goBack()}>
+          Go back
+        </button>
+      </flexboxlayout>
+    </>
+  );
 }
 
-const styles = StyleSheet.create({
-    container: {
-        height: "100%",
-        flexDirection: "column",
-        justifyContent: "center",
-        backgroundColor: "yellow",
-    },
-    text: {
-        textAlignment: "center",
-        fontSize: 24,
-        color: "black",
-    },
-    button: {
-        fontSize: 24,
-        color: "#2e6ddf",
-    },
-});
+const styles = {
+  container: {
+    height: '100%',
+    flexDirection: 'column',
+    justifyContent: 'center',
+    backgroundColor: 'yellow',
+  },
+  text: {
+    textAlignment: 'center',
+    fontSize: 24,
+    color: 'black',
+  },
+  button: {
+    fontSize: 24,
+    color: '#2e6ddf',
+  },
+} satisfies Record<string, NativeScriptStyle>;

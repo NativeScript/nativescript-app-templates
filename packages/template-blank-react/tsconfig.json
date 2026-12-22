@@ -9,14 +9,15 @@
     "noEmitHelpers": true,
     "noEmitOnError": true,
     "skipLibCheck": true,
-    "jsx": "react",
+    "jsx": "react-jsx",
+    "jsxImportSource": "@nativescript-community/react",
     "lib": ["ESNext", "dom"],
     "paths": {
       "~/*": ["./src/*"],
       "@/*": ["./src/*"]
     }
   },
-  "include": ["./src/**/*.tsx?"],
+  "include": ["src"],
   "files": ["./references.d.ts"],
   "exclude": ["node_modules", "platforms"]
 }
