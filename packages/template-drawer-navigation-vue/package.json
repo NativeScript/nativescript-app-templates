@@ -3,7 +3,7 @@
   "main": "app/app.ts",
   "displayName": "Navigation Drawer",
   "templateType": "App template",
-  "version": "9.1.2",
+  "version": "9.2.0",
   "description": "Side navigation template using Vue.",
   "author": "NativeScript Team <oss@nativescript.org>",
   "license": "Apache-2.0",
@@ -42,13 +42,13 @@
     "url": "https://github.com/NativeScript/NativeScript/issues"
   },
   "dependencies": {
-    "@nativescript/core": "~9.1.0",
+    "@nativescript/core": "~9.2.0",
     "@nativescript-community/ui-drawer": "^0.1.31",
     "nativescript-vue": "^3.1.2"
   },
   "devDependencies": {
     "@nativescript/tailwind": "^4.0.0",
-    "@nativescript/types": "~9.0.0",
+    "@nativescript/types": "~9.2.0",
     "@nativescript/webpack": "~5.0.31",
     "@types/node": "^20.0.0",
     "tailwindcss": "^4.0.0",
