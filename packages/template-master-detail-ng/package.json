@@ -3,7 +3,7 @@
   "main": "src/main.ts",
   "displayName": "Master-Detail with Firebase",
   "templateType": "App template",
-  "version": "9.1.2",
+  "version": "9.2.0",
   "description": "Master-detail interface to display collection of items from json collection and inspect and edit selected item properties. ",
   "author": "NativeScript Team <oss@nativescript.org>",
   "license": "Apache-2.0",
@@ -50,7 +50,7 @@
     "@angular/platform-browser-dynamic": "~22.0.0",
     "@angular/router": "~22.0.0",
     "@nativescript/angular": "~22.0.0",
-    "@nativescript/core": "~9.1.0",
+    "@nativescript/core": "~9.2.0",
     "@nativescript/imagepicker": "~3.1.0",
     "@nativescript/theme": "^3.1.0",
     "nativescript-ui-listview": "~15.2.0",
@@ -60,7 +60,7 @@
   "devDependencies": {
     "@angular-devkit/build-angular": "~22.0.0",
     "@angular/compiler-cli": "~22.0.0",
-    "@nativescript/types": "~9.0.0",
+    "@nativescript/types": "~9.2.0",
     "@nativescript/webpack": "~5.0.25",
     "@ngtools/webpack": "~22.0.0",
     "typescript": "~6.0.0"
