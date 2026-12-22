@@ -29,3 +29,11 @@ button {
   font-family: 'Font Awesome 5 Free', 'fa-regular-400';
   font-weight: 400;
 }
+
+Button {
+  margin: 16 24 0;
+  padding: 12 16;
+  background-color: transparent;
+  android-elevation: 0;
+  android-dynamic-elevation-offset: 0;
+}
