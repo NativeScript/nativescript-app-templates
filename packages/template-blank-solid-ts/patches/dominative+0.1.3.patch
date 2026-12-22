@@ -1,0 +1,13 @@
+diff --git a/node_modules/dominative/src/native-views/Frame.js b/node_modules/dominative/src/native-views/Frame.js
+index 0e77ed0..7dc72c3 100644
+--- a/node_modules/dominative/src/native-views/Frame.js
++++ b/node_modules/dominative/src/native-views/Frame.js
+@@ -11,7 +11,7 @@ export const makeFrame = /*#__PURE__*/named(
+ 				this.navigate({ create: () => page})
+ 				return
+ 			}
+-			super.__dominative_onSetAttributeNS(key, val)
++			super.__dominative_onSetAttributeNS(ns, key, val)
+ 		}
+ 
+ 		__dominative_onInsertChild(child, ref) {
