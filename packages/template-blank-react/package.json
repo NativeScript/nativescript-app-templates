@@ -1,8 +1,8 @@
 {
   "name": "@nativescript/template-blank-react",
-  "version": "9.2.1",
+  "version": "9.2.2",
   "description": "Blank template for NativeScript apps using React.",
-  "author": "Jamie Birch <14055146+shirakaba@users.noreply.github.com>",
+  "author": "NativeScript Team <oss@nativescript.org>",
   "main": "src/app.ts",
   "scripts": {
     "type-check": "tsc --noEmit"

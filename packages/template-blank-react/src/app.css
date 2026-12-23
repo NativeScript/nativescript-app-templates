@@ -10,8 +10,13 @@
 }
 
 button {
+  margin: 16 24 0;
+  padding: 12 16;
   color: #2e6ddf;
   font-size: 24;
+  background-color: transparent;
+  android-elevation: 0;
+  android-dynamic-elevation-offset: 0;
 }
 
 /* Font Awesome icons */
