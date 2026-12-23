@@ -15,7 +15,7 @@ module.exports = function (hookArgs) {
     fs.mkdirSync(vscodeDir)
     fs.copyFileSync(srcVscodeExtensions, destVscodeExtensions)
     fs.copyFileSync(srcGitignore, destGitignore)
-    initWebpackConfig(appRootFolder)
+    initBundlerConfig(appRootFolder)
   } catch (error) {
     console.log(error)
   }
@@ -45,6 +45,44 @@ module.exports = function (hookArgs) {
 
       fs.rmdirSync(folderPath)
     }
+  }
+
+  function initBundlerConfig(appRootFolder) {
+    const { dependencies, devDependencies } = JSON.parse(
+      fs.readFileSync(path.join(appRootFolder, 'package.json'), 'utf8')
+    )
+
+    if ({ ...dependencies, ...devDependencies }['@nativescript/vite']) {
+      initViteConfig(appRootFolder)
+    } else {
+      initWebpackConfig(appRootFolder)
+    }
+  }
+
+  function initViteConfig(appRootFolder) {
+    // the package exports neither its package.json nor its bin
+    const binPath = path.join(
+      path.dirname(
+        require.resolve('@nativescript/vite', { paths: [appRootFolder] })
+      ),
+      'bin/cli.cjs'
+    )
+
+    // init sets the bundler by running `ns`, which is not on the PATH when the
+    // CLI was started through npx, so the project's own copy is put there
+    const pathKey =
+      Object.keys(process.env).find((key) => key.toUpperCase() === 'PATH') ||
+      'PATH'
+    const localBin = path.join(appRootFolder, 'node_modules', '.bin')
+
+    execSync(`node "${binPath}" init`, {
+      cwd: appRootFolder,
+      stdio: 'inherit',
+      env: {
+        ...process.env,
+        [pathKey]: [localBin, process.env[pathKey]].join(path.delimiter),
+      },
+    })
   }
 
   function initWebpackConfig(appRootFolder) {
